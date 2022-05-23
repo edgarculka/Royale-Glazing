@@ -1,0 +1,99 @@
+.mainContainer{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  header{
+    font-size: 1.6rem;
+    .logoBar{
+      background-color: #c81e27;
+      border-bottom: 1px solid #b40a13;
+      color: white;
+
+      .preLogo{
+        border-bottom: 1px solid #b40a13;
+        height: 38px;
+      }
+
+      .logo{
+        margin: 25px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .navBar{
+      background-color: #3A3B3D;
+      border-bottom: 1px solid rgb(85, 85, 85);
+
+      .navButtons{
+        display: flex;
+
+        .navButton{
+          flex: 1 1;
+          display: flex;
+
+          a{
+            width: 100%;
+            color: white;
+            background-color: #3A3B3D;
+            text-decoration: none;
+            padding: 17px 30px;
+            font-size: 1.4rem;
+            text-align: center;
+            text-transform: uppercase;
+            transition: all .222s linear;
+            white-space: nowrap;
+
+            &:hover {
+              background: #c81e27;
+            }
+
+            &.active {
+              background-color: #47484a;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .routerWrap{
+    flex: 1 1;
+  }
+
+  footer{
+    background: #3A3B3D;
+    color: #aaaaaa;
+    margin-top: 100px;
+    font-size: 1.8rem;
+
+    div{
+      padding: 18px 0;
+    }
+  }
+
+  .centerContainer {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+a:-webkit-any-link {
+  color: #c81e27;
+}
+
+.phone {
+  font-weight: 700;
+  margin-left: 10px;
+}
+
+.white {
+  color: white !important;
+}
+
+.notlink {
+  text-decoration: none !important;
+}

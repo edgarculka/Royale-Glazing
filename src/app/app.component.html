@@ -1,0 +1,39 @@
+<div class="mainContainer">
+  <header>
+    <div class="logoBar">
+      <div class="preLogo"></div>
+      <div class="centerContainer">
+        <div class="logo">
+          <img src="assets/images/rglazing.png" alt="">
+          <div>
+            <span>Call us now on </span>
+            <span style="font-size: 36px"><a class="notlink white phone" href="tel:0208 890 1600">0208 890 1600</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navBar">
+      <div class="navButtons centerContainer">
+        <div *ngFor="let nav of navigations;" class="navButton">
+          <a *ngIf="!nav.SubPages" routerLink="{{'/' + nav.NavigateTo}}" routerLinkActive="active">
+            {{nav.Title}}
+          </a>
+          <a *ngIf="nav.SubPages" routerLinkActive="active">
+            {{nav.Title}}
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="routerWrap centerContainer">
+    <router-outlet></router-outlet>
+  </div>
+
+  <footer>
+    <div class="centerContainer">
+      Copyright © 2017 - Royale Glazing Limited
+    </div>
+  </footer>
+</div>
