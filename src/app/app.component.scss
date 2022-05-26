@@ -1,7 +1,8 @@
 .mainContainer{
-  min-height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  background-color: rgb(250,250,250);
 
   header{
     font-size: 1.6rem;
@@ -27,15 +28,37 @@
       background-color: #3A3B3D;
       border-bottom: 1px solid rgb(85, 85, 85);
 
+      .menuContainer{
+        display: none;
+        justify-content: end;
+
+        .menuButton{
+          background-color: transparent;
+          border: none;
+          height: 40px;
+          width: 40px;
+          padding: unset;
+          cursor: pointer;
+
+          .mat-icon{
+            width: 3.4rem;
+            height: 3.4rem;
+            font-size: 3.4rem;
+            color: white;
+          }
+        }
+      }
+
       .navButtons{
         display: flex;
 
         .navButton{
           flex: 1 1;
           display: flex;
+          position: relative;
 
           a{
-            width: 100%;
+            flex: 1 1;
             color: white;
             background-color: #3A3B3D;
             text-decoration: none;
@@ -54,6 +77,22 @@
               background-color: #47484a;
             }
           }
+
+          &:hover .subPages {
+            display: flex;
+          }
+
+          .subPages{
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            z-index: 100;
+
+            a{
+              background: #c81e27;
+            }
+          }
         }
       }
     }
@@ -61,6 +100,7 @@
 
   .routerWrap{
     flex: 1 1;
+    padding: 20px 0;
   }
 
   footer{
@@ -81,19 +121,176 @@
   }
 }
 
-a:-webkit-any-link {
-  color: #c81e27;
+.mat-drawer{
+  background-color: #3A3B3D;
+  padding: 25px;
+
+  .navContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menuButton{
+    background-color: transparent;
+    border: none;
+    height: 4rem;
+    width: 4rem;
+    padding: unset;
+    cursor: pointer;
+    margin-bottom: 25px;
+
+    .mat-icon{
+      width: 3.4rem;
+      height: 3.4rem;
+      font-size: 3.4rem;
+      color: white;
+    }
+  }
+
+  .navButton{
+    flex: 1 1;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+
+    a{
+      flex: 1 1;
+      color: white;
+      background-color: #3A3B3D;
+      text-decoration: none;
+      padding: 17px 30px;
+      font-size: 1.6rem;
+      text-align: center;
+      text-transform: uppercase;
+      transition: all .222s linear;
+      white-space: nowrap;
+
+      &:hover {
+        background: #c81e27;
+      }
+
+      &.active {
+        background-color: #47484a;
+      }
+    }
+
+    .subPages{
+      display: flex;
+      flex-direction: column;
+      height: 0;
+      overflow: hidden;
+      transition: height .222s linear;
+
+      &.open{
+        height: auto;
+      }
+
+      a{
+        background: #c81e27;
+      }
+    }
+  }
 }
 
-.phone {
-  font-weight: 700;
-  margin-left: 10px;
+.mat-drawer-container{
+  height: 100%;
+
+  .mat-drawer-content{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 }
 
-.white {
-  color: white !important;
+@media only screen and (max-width: 1250px) {
+  .mainContainer {
+    .centerContainer{
+      padding: 0 50px;
+      max-width: unset;
+      width: calc(100% - 100px);
+    }
+
+    header{
+      .logoBar{
+        .logo{
+          img{
+            height: 80px;
+          }
+
+          .call{
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+          }
+        }
+      }
+
+      .navBar{
+        .menuContainer{
+          display: flex;
+        }
+
+        .navButtons{
+          display: none;
+        }
+      }
+    }
+
+    .routerWrap{
+      margin: 20px 0;
+    }
+  }
 }
 
-.notlink {
-  text-decoration: none !important;
+
+@media only screen and (max-width: 770px) {
+  .mainContainer {
+    .centerContainer{
+      padding: 0 25px;
+      max-width: unset;
+      width: calc(100% - 50px);
+    }
+
+    header{
+      .logoBar{
+        .logo{
+          img{
+            height: 65px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 620px) {
+  .mainContainer {
+    header{
+      .logoBar{
+        .logo{
+          align-items: center;
+          flex-direction: column;
+          img{
+            width: 100%;
+            object-fit: contain;
+          }
+          .call{
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  .mat-drawer{
+    padding: 15px;
+
+    .navButton{
+
+      a{
+        font-size: 1.4rem;
+      }
+    }
+  }
 }

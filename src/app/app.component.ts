@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { Component, ViewChild } from '@angular/core';
+import { MatSidenav } from '@angular/material/sidenav';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -8,54 +11,84 @@ import { Component } from '@angular/core';
 export class AppComponent {
   navigations = [
     {
-      NavigateTo: "",
+      NavigateTo: "/",
       Title: "Home"
     },
     {
-      NavigateTo: "Windows",
+      NavigateTo: "/Windows",
       Title: "Windows"
     },
     {
-      NavigateTo: "DoorsPatios",
+      NavigateTo: "/DoorsPatios",
       Title: "Doors / Pations"
     },
     {
-      NavigateTo: "Conservatories",
+      NavigateTo: "/Conservatories",
       Title: "Conservatories"
     },
     {
       Title: "Galleries",
       SubPages: [
         {
-          NavigateTo: "Galleries/Conservatories",
+          NavigateTo: "/Galleries/Conservatories",
           Title: "Conservatories gallery"
         },
         {
-          NavigateTo: "Galleries/Doors",
+          NavigateTo: "/Galleries/Doors",
           Title: "Doors gallery"
         },
         {
-          NavigateTo: "Galleries/Factory",
-          Title: "Factory gallery"
-        },
-        {
-          NavigateTo: "Galleries/FrostedGlass",
+          NavigateTo: "/Galleries/FrostedGlass",
           Title: "Frosted glass gallery"
         },
         {
-          NavigateTo: "Galleries/Windows",
+          NavigateTo: "/Galleries/Windows",
           Title: "Windows gallery"
         }
       ]
     },
     {
-      NavigateTo: "Testimonials",
+      NavigateTo: "/Testimonials",
       Title: "Testimonials"
     },
     {
-      NavigateTo: "ContactUs",
+      NavigateTo: "/ContactUs",
       Title: "Contact us"
     }
   ];
   title = 'Royale-Glazing';
+
+  @ViewChild('snav') sidenav: MatSidenav;
+  subscription: Subscription;
+
+  constructor(
+    private router: Router,
+  ) {}
+
+  ngAfterViewInit(): void {
+    this.subscription = this.sidenav.closedStart.subscribe(() => this.status = false);
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
+  isLinkActive(nav): boolean {
+    const queryParamsIndex = this.router.url.indexOf('?');
+    const baseUrl = queryParamsIndex === -1 ? this.router.url :
+    this.router.url.slice(0, queryParamsIndex);
+    return (nav.SubPages && nav.SubPages.map(p => p.NavigateTo === baseUrl).filter(p => p).length > 0) || baseUrl === nav.NavigateTo;
+  }
+
+  isHome(): boolean{
+    const queryParamsIndex = this.router.url.indexOf('?');
+    const baseUrl = queryParamsIndex === -1 ? this.router.url : this.router.url.slice(0, queryParamsIndex);
+    return baseUrl === "/";
+  }
+
+  public status: boolean = false;
+  clickEvent(){
+      this.status = !this.status;
+      console.log(1);
+  }
 }

@@ -1,10 +1,92 @@
-html, body{
-  font-family: 'Source Sans Pro', sans-serif;
-  font-size: 10px;
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("assets/source_sans_pro/SourceSansPro-Regular.ttf");
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("assets/source_sans_pro/SourceSansPro-Light.ttf");
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("assets/source_sans_pro/SourceSansPro-SemiBold.ttf");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("assets/source_sans_pro/SourceSansPro-Bold.ttf");
+  font-weight: 700;
 }
 
-body{
+html, body {
   margin: 0;
-  width: 100%;
-  min-height: 100vh;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 10px;
+  height: 100%;
+}
+
+a:-webkit-any-link {
+  color: #c81e27;
+}
+
+.phone {
+  font-weight: 600;
+  margin-left: 10px;
+}
+
+.white {
+  color: white !important;
+}
+
+.grey {
+  color: #444 !important;
+}
+
+.notlink {
+  text-decoration: none !important;
+}
+
+.entry-title {
+  font-size: 3.6rem;
+  font-weight: 300;
+  line-height: 1.3em;
+  padding: 0px;
+  margin: 0px;
+  word-wrap: break-word;
+  font-family: inherit;
+  color: #444444;
+}
+
+.entry-content {
+  font-size: 1.8rem;
+  clear: both;
+  padding-top: 8px;
+  word-wrap: break-word;
+  color: #444444;
+  p{
+    font-size: 1.8rem;
+    line-height: 1.8em;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  a{
+    display: inline-block;
+
+    .linkImage {
+      max-width: min(500px, 100%);
+    }
+  }
+}
+
+.mat-drawer-backdrop.mat-drawer-shown {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+
+@media only screen and (max-width: 850px) {
+  html{
+    font-size: 8px;
+  }
 }

@@ -1,0 +1,42 @@
+.galleryLayout{
+  display: flex;
+  flex-wrap: wrap;
+
+  .galleryImage{
+    margin: 10px;
+    position: relative;
+    display: inherit;
+
+    img{
+      width: 200px;
+      height: 200px;
+    }
+
+    .description{
+      background: rgba(0, 0, 0, 0.5);
+      bottom: 5px;
+      left: 0;
+      right: 0;
+      position: absolute;
+      color: white;
+      opacity: 0;
+      transition: opacity .222s ease;
+      padding: 0 10px;
+      font-size: 1.8rem;
+    }
+
+    &:hover .description{
+      opacity: 1;
+    }
+  }
+}
+
+.galleryFooter{
+  font-size: 1.8rem;
+}
+
+@media only screen and (max-width: 490px) {
+  .galleryLayout{
+    justify-content: center;
+  }
+}

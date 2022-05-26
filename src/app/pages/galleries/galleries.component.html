@@ -1,1 +1,12 @@
-<p>galleries works!</p>
+<div class="galleryLayout" *ngIf="gallery">
+  <div class="galleryImage" *ngFor='let in of counter(gallery.count) ;let i = index'>
+    <img [src]="'assets/images/' + gallery.galleryType + '/' + (i + 1) + '.jpg'" alt="">
+    <div *ngIf="gallery.descriptions" class="description">
+      {{gallery.descriptions[i]}}
+    </div>
+  </div>
+</div>
+<p class="galleryFooter" *ngIf="gallery.galleryType == 'FrostedGlass'">
+  For more frosted glass range please
+  <strong><a [href]="'http://www.pilkington.com/en-gb/uk/householders/decorative-glazing'" target="_blank">click here</a></strong>
+</p>
