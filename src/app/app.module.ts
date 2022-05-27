@@ -12,7 +12,6 @@ import { GalleriesComponent } from './pages/galleries/galleries.component';
 import { TestimonialsComponent } from './pages/testimonials/testimonials.component';
 import { ContactUsComponent } from './pages/contact-us/contact-us.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { LocationStrategy, PathLocationStrategy } from '@angular/common';
 
 @NgModule({
   declarations: [
@@ -32,7 +31,7 @@ import { LocationStrategy, PathLocationStrategy } from '@angular/common';
     AppRoutingModule,
     BrowserAnimationsModule
   ],
-  providers: [{ provide: LocationStrategy, useClass: PathLocationStrategy }],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
