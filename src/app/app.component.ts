@@ -56,10 +56,32 @@ export class AppComponent {
       Title: "Contact us"
     }
   ];
+
+  navigationsMobile = [
+    {
+      NavigateTo: "/Galleries/Conservatories",
+      Title: "Conservatories gallery"
+    },
+    {
+      NavigateTo: "/Galleries/Doors",
+      Title: "Doors gallery"
+    },
+    {
+      NavigateTo: "/Galleries/FrostedGlass",
+      Title: "Frosted glass gallery"
+    },
+    {
+      NavigateTo: "/Galleries/Windows",
+      Title: "Windows gallery"
+    }
+  ];
+
+
   title = 'Royale-Glazing';
 
   @ViewChild('snav') sidenav: MatSidenav;
-  subscription: Subscription;
+  public subscription: Subscription;
+  public status: boolean = false;
 
   constructor(
     private router: Router,
@@ -84,11 +106,5 @@ export class AppComponent {
     const queryParamsIndex = this.router.url.indexOf('?');
     const baseUrl = queryParamsIndex === -1 ? this.router.url : this.router.url.slice(0, queryParamsIndex);
     return baseUrl === "/";
-  }
-
-  public status: boolean = false;
-  clickEvent(){
-      this.status = !this.status;
-      console.log(1);
   }
 }

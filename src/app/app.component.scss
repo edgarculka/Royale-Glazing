@@ -32,6 +32,32 @@
         display: none;
         justify-content: end;
 
+        .navButton{
+          flex: 1 1;
+          display: flex;
+          position: relative;
+
+          a{
+            flex: 1 1;
+            color: white;
+            background-color: #3A3B3D;
+            text-decoration: none;
+            padding: 5px 15px;
+            font-size: 1.4rem;
+            text-align: center;
+            text-transform: uppercase;
+            transition: all .222s linear;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &.active {
+              background-color: #47484a;
+            }
+          }
+        }
+
         .menuButton{
           background-color: transparent;
           border: none;
@@ -244,7 +270,7 @@
 }
 
 
-@media only screen and (max-width: 770px) {
+@media only screen and (max-width: 780px) {
   .mainContainer {
     .centerContainer{
       padding: 0 25px;
@@ -264,9 +290,24 @@
   }
 }
 
-@media only screen and (max-width: 620px) {
+@media only screen and (max-width: 640px) {
   .mainContainer {
+    .centerContainer{
+      padding: 0 15px;
+      width: calc(100% - 30px);
+    }
+
     header{
+      .navBar{
+        .menuContainer{
+          .navButton{
+            a{
+              font-size: 1.2rem;
+            }
+          }
+        }
+      }
+
       .logoBar{
         .logo{
           align-items: center;
@@ -290,6 +331,78 @@
 
       a{
         font-size: 1.4rem;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 460px) {
+  .mainContainer {
+    header{
+      .navBar{
+        .menuContainer{
+          .menuButton{
+            width: 30px;
+            height: 30px;
+            .mat-icon{
+              width: 3rem;
+              height: 3rem;
+              font-size: 3rem;
+            }
+          }
+
+          .navButton{
+            a{
+              padding: 5px;
+              font-size: 1.2rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .mat-drawer{
+    padding: 15px;
+
+    .menuButton{
+      margin-bottom: 15px;
+      width: 3rem;
+      height: 3rem;
+      font-size: 3rem;
+    }
+
+    .navButton{
+      a{
+        padding: 12px 20px;
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 380px) {
+  .mainContainer {
+    header{
+      .navBar{
+        .menuContainer{
+          .navButton{
+            a{
+              font-size: 1.1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .mat-drawer{
+    padding: 15px;
+
+    .navButton{
+
+      a{
+        font-size: 1.2rem;
       }
     }
   }

@@ -38,7 +38,14 @@
 
         <div class="navBar">
           <div class="menuContainer centerContainer">
-            <button class="menuButton" mat-icon-button (click)="snav.toggle()"><mat-icon>menu</mat-icon></button>
+            <div *ngFor="let nav of navigationsMobile;" class="navButton">
+              <a routerLink="{{nav.NavigateTo}}" [ngClass]="{'active': isLinkActive(nav)}">
+                {{nav.Title}}
+              </a>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center;">
+              <button class="menuButton" mat-icon-button (click)="snav.toggle()"><mat-icon>menu</mat-icon></button>
+            </div>
           </div>
           <div class="navButtons centerContainer">
             <div *ngFor="let nav of navigations;" class="navButton" (click)="status = !status">
