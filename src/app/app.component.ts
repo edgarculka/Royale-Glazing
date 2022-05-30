@@ -20,7 +20,7 @@ export class AppComponent {
     },
     {
       NavigateTo: "/DoorsPatios",
-      Title: "Doors / Pations"
+      Title: "Doors / Patios"
     },
     {
       NavigateTo: "/Conservatories",
@@ -59,20 +59,16 @@ export class AppComponent {
 
   navigationsMobile = [
     {
-      NavigateTo: "/Galleries/Conservatories",
-      Title: "Conservatories gallery"
+      NavigateTo: "/Windows",
+      Title: "Windows"
     },
     {
-      NavigateTo: "/Galleries/Doors",
-      Title: "Doors gallery"
+      NavigateTo: "/DoorsPatios",
+      Title: "Doors / Patios"
     },
     {
-      NavigateTo: "/Galleries/FrostedGlass",
-      Title: "Frosted glass gallery"
-    },
-    {
-      NavigateTo: "/Galleries/Windows",
-      Title: "Windows gallery"
+      NavigateTo: "/Conservatories",
+      Title: "Conservatories"
     }
   ];
 

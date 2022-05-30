@@ -292,22 +292,7 @@
 
 @media only screen and (max-width: 640px) {
   .mainContainer {
-    .centerContainer{
-      padding: 0 15px;
-      width: calc(100% - 30px);
-    }
-
     header{
-      .navBar{
-        .menuContainer{
-          .navButton{
-            a{
-              font-size: 1.2rem;
-            }
-          }
-        }
-      }
-
       .logoBar{
         .logo{
           align-items: center;
@@ -338,9 +323,15 @@
 
 @media only screen and (max-width: 460px) {
   .mainContainer {
+
     header{
       .navBar{
         .menuContainer{
+          .navButton{
+            a{
+              font-size: 1.2rem;
+            }
+          }
           .menuButton{
             width: 30px;
             height: 30px;
@@ -383,12 +374,16 @@
 
 @media only screen and (max-width: 380px) {
   .mainContainer {
+    .centerContainer{
+      padding: 0 15px;
+      width: calc(100% - 30px);
+    }
     header{
       .navBar{
         .menuContainer{
           .navButton{
             a{
-              font-size: 1.1rem;
+              font-size: 1.2rem;
             }
           }
         }
